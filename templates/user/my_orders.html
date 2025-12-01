@@ -1,0 +1,52 @@
+{% extends "user/base.html" %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4" style="color:#00d4ff;">📦 My Orders</h2>
+
+    {% if orders|length == 0 %}
+        <p>You have not placed any orders yet.</p>
+        <a href="/user/products" class="btn btn-primary mt-2">Start Shopping</a>
+
+    {% else %}
+
+        {% for order in orders %}
+        <div class="p-3 mb-4 rounded-3 shadow" style="
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        ">
+
+            <h4 class="text-info">Order #{{ order.order_id }}</h4>
+
+            <div class="mt-2">
+                <p><strong>Amount:</strong> ₹{{ order.amount }}</p>
+                <p><strong>Status:</strong> {{ order.payment_status }}</p>
+                <p><strong>Date:</strong> {{ order.created_at }}</p>
+            </div>
+
+            <div class="d-flex gap-3 mt-3">
+
+                <a href="/user/order-success/{{ order.order_id }}" 
+                   class="btn btn-outline-info">
+                    View Order Details
+                </a>
+
+                <a href="/user/download-invoice/{{ order.order_id }}" 
+                   class="btn btn-info text-white">
+                    Download Invoice
+                </a>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

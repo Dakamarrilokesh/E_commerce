@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Reset OTP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .otp-card {
+            max-width: 400px;
+            width: 90%;
+            padding: 30px 25px;
+            border-radius: 12px;
+            background: #1d1d1d;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .otp-card h3 {
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .flash-message {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #00ff00;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #28a745;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="otp-card">
+
+    <h3>Verify Reset OTP</h3>
+
+    <!-- Example Flash Message -->
+    <p class="flash-message">OTP verified successfully!</p>
+
+    <form method="POST">
+        <label>Enter OTP</label>
+        <input type="number" name="otp" placeholder="Enter OTP" required>
+
+        <button type="submit">Verify OTP</button>
+    </form>
+</div>
+
+</body>
+</html>

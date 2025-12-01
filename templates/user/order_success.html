@@ -1,0 +1,63 @@
+{% extends "user/base.html" %}
+{% block title %}Order Successful{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center mt-5">
+
+    <div class="p-4 rounded-4 shadow-lg"
+         style="
+            width: 70%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+         ">
+
+        <h2 class="text-success text-center mb-2">🎉 Your Order is Confirmed!</h2>
+        <p class="text-center text-light">Thank you for shopping with <strong>SmartCart</strong>.</p>
+
+        <div class="mt-4 text-light">
+            <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+            <p><strong>Payment ID:</strong> {{ order.razorpay_payment_id }}</p>
+            <p><strong>Amount Paid:</strong> ₹{{ order.amount }}</p>
+            <p><strong>Order Date:</strong> {{ order.created_at }}</p>
+        </div>
+
+        <div class="mt-4">
+            <h4 class="text-info">Order Summary</h4>
+
+            <table class="table table-bordered table-striped text-light mt-3"
+                   style="background: rgba(0,0,0,0.2); border-radius: 10px;">
+                <thead>
+                    <tr class="text-info">
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price (₹)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for it in items %}
+                    <tr>
+                        <td>{{ it.product_name }}</td>
+                        <td>{{ it.quantity }}</td>
+                        <td>{{ it.price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="/user/products" class="btn btn-outline-info">Continue Shopping</a>
+            <a href="/user/my-orders" class="btn btn-outline-light">View My Orders</a>
+            <a href="/user/download-invoice/{{ order.order_id }}" class="btn btn-info text-white">
+                Download Invoice (PDF)
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

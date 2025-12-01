@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title if title else "Admin Panel" }}</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Body & container */
+        body {
+            background: #111;
+            color: #fff;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+
+        /* Navbar */
+        nav {
+            background: #222;
+            padding: 15px 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #0d6efd;
+        }
+
+        nav a.text-danger:hover {
+            color: #ff4d4f;
+        }
+
+        /* Card styling */
+        .card {
+            background: #1d1d1d;
+            border-radius: 12px;
+            border: none;
+        }
+
+        /* Links */
+        a {
+            text-decoration: none;
+        }
+
+        /* Flash messages */
+        .alert {
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 500;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% if session.get('admin_id') %}
+<nav>
+    <a href="/admin-dashboard">Dashboard</a>
+    <a href="/admin/add-item">Add Product</a>
+    <a href="/admin/item-list">Products</a>
+    <a href="/admin/profile">Profile</a>
+    <a href="/admin-logout" class="text-danger">Logout</a>
+</nav>
+{% endif %}
+
+<div class="container">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Main content -->
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

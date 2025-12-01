@@ -1,0 +1,16 @@
+{% extends "user_base.html" %}
+
+{% block title %}Add Address{% endblock %}
+
+{% block content %}
+<h2>Add Address</h2>
+<form action="{{ url_for('add_address') }}" method="POST">
+    Name: <input type="text" name="name" required><br>
+    Phone: <input type="text" name="phone" required><br>
+    Address: <input type="text" name="address_line" required><br>
+    City: <input type="text" name="city" required><br>
+    State: <input type="text" name="state" required><br>
+    Pincode: <input type="text" name="pincode" required><br>
+    <button type="submit">Add Address</button>
+</form>
+{% endblock %}

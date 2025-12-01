@@ -1,0 +1,42 @@
+{% extends "user/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- ================= NAVBAR WITH BUTTONS ================= -->
+<nav class="navbar navbar-expand-lg" style="background-color: chocolate;">
+    <div class="container-fluid">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold text-light" href="/user-dashboard">SmartCart</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <div class="ms-auto d-flex gap-2">
+
+                <!-- Browse Products -->
+                <a href="/user/products" class="btn btn-dark">
+                    Browse Products
+                </a>
+
+                <!-- Cart -->
+                <a href="/user/cart" class="btn btn-warning">
+                    Cart ({{ (session.get('cart') or {}) | length }})
+                </a>
+
+                <!-- Logout -->
+                <a href="/user-logout" class="btn btn-danger">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- ================= END NAVBAR ================= -->
+
+{% endblock %}

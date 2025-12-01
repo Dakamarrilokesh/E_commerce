@@ -1,0 +1,33 @@
+{% extends "user/base.html" %}
+
+{% block title %}Place Order{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow p-4" style="max-width: 500px; margin: auto;">
+
+        <h3 class="text-center mb-3">Place Order</h3>
+
+        <p><strong>Product:</strong> {{ product.name }}</p>
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+        <form method="POST">
+
+            <input type="text" name="full_name" class="form-control mb-3" 
+                   placeholder="Full Name" required>
+
+            <textarea name="address" class="form-control mb-3" 
+                      placeholder="Full Address" required></textarea>
+
+            <input type="text" name="phone" class="form-control mb-3" 
+                   placeholder="Phone Number" required>
+
+            <button class="btn btn-success w-100">Confirm Order</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

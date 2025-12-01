@@ -1,0 +1,36 @@
+{% extends "user/base.html" %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card p-4 shadow-lg" 
+         style="background: rgba(255,255,255,0.09);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                color: #00ffea;">
+
+        <h2 class="text-center" style="color: #4cff4c;">✔ Payment Successful!</h2>
+
+        <hr style="border-color:#00ffff;">
+
+        <!-- <p><strong>Payment ID:</strong> {{ payment_id }}</p>
+        <p><strong>Order ID:</strong> {{ order_id }}</p> -->
+
+        <div class="text-center mt-3">
+            <a href="/user/products" 
+               class="btn btn-info" 
+               style="border-radius: 10px;
+                      background: rgba(0,255,255,0.3);
+                      backdrop-filter: blur(5px);">
+                Continue Shopping
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

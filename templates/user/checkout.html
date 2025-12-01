@@ -1,0 +1,71 @@
+{% extends "user/base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4" style="background-color: chocolate; border-radius: 15px; color: white;">
+
+        <h2 class="text-center mb-4">Checkout</h2>
+
+        <!-- Product Summary -->
+        <div class="d-flex align-items-center mb-4">
+            <img src="/static/uploads/product_images/{{ product.image }}" 
+                 style="width: 150px; height: 120px; object-fit: contain; margin-right: 20px;">
+
+            <div>
+                <h4>{{ product.name }}</h4>
+                <p>Category: {{ product.category }}</p>
+                <h5>Price: ₹{{ product.price }}</h5>
+            </div>
+        </div>
+
+        <hr style="border-color: white;">
+
+        <!-- Address Form -->
+        <h4 class="mb-3">Shipping Address</h4>
+
+        <form method="POST" action="/user/place-order/{{ product.product_id }}">
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" class="form-control" required>
+                </div>
+
+                <div class="col">
+                    <label>Mobile</label>
+                    <input type="text" name="mobile" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Address Line</label>
+                <input type="text" name="address" class="form-control" required>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label>City</label>
+                    <input type="text" name="city" class="form-control" required>
+                </div>
+
+                <div class="col">
+                    <label>Pincode</label>
+                    <input type="text" name="pincode" class="form-control" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 mt-3" 
+                    style="font-size: 18px; font-weight: bold;">
+                Proceed to Payment
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

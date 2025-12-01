@@ -1,0 +1,73 @@
+/* ---------------- Navbar ---------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 95%;
+    background:black;
+    backdrop-filter: blur(10px);
+    padding: 12px 30px;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0af;
+}
+
+.navbar a {
+    color: #fff;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #0af;
+    text-decoration: underline;
+}
+
+/* Make space for fixed navbar */
+body {
+    padding-top: 70px;
+}
+/* ---------------- Container ---------------- */
+.container {
+    max-width: 900px;       /* maximum width */
+    margin: 20px auto;      /* center horizontally */
+    padding: 30px;          /* inner spacing */
+    background: rgba(255, 255, 255, 0.05);  /* glassmorphism */
+    backdrop-filter: blur(10px);            /* blur background */
+    border-radius: 15px;    /* rounded corners */
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5); /* subtle shadow */
+    color: #fff;
+}
+
+/* Optional: center headings inside container */
+.container h2, .container h3 {
+    text-align: center;
+    color: #0af;
+    margin-bottom: 20px;
+}
+
+/* ---------------- Flash Messages ---------------- */
+.container .flash-message {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.flash-message.success {
+    background: rgba(10, 255, 150, 0.2);
+    color: #0f0;
+}
+
+.flash-message.danger {
+    background: rgba(255, 10, 10, 0.2);
+    color: #f55;
+}

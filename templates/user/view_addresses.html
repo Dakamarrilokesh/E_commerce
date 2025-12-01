@@ -1,0 +1,15 @@
+{% extends "user_base.html" %}
+
+{% block title %}My Addresses{% endblock %}
+
+{% block content %}
+<h2>My Addresses</h2>
+<ul>
+    {% for addr in addresses %}
+    <li>
+        {{ addr.name }}, {{ addr.address_line }}, {{ addr.city }} - {{ addr.pincode }}
+    </li>
+    {% endfor %}
+</ul>
+<a href="{{ url_for('add_address') }}">Add New Address</a>
+{% endblock %}

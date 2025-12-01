@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:chocolate;
+            color: #fff;
+            margin: 0;
+        }
+
+        nav {
+            background:chocolate;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .login-container {
+            background: chocolate;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 350px;
+            text-align: center;
+            margin: 50px auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            color: #dc3545;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: darkblue;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .forgot-password, .register-link {
+            display: block;
+            margin-top: 8px;
+            color: black;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password:hover, .register-link:hover {
+            text-decoration: underline;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-right a {
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="navbar-left">
+        <a href="/">SmartCart Admin</a>
+    </div>
+
+    <div class="navbar-right">
+        <a href="/user-login">User Login</a>   <!-- 👈 Added User Login -->
+        <a href="/admin-login">Admin Login</a>
+        <a href="/admin-signup">Register</a>
+    </div>
+</nav>
+
+
+<!-- Login Form -->
+<div class="login-container">
+    <h2>Admin Login</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/admin-login">
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- Forgot Password Link -->
+    <a href="/admin/forgot-password" class="forgot-password">Forgot Password?</a>
+    <!-- Register Link -->
+    <a href="/admin-signup" class="register-link">New Admin? Register Here</a>
+</div>
+
+</body>
+</html>

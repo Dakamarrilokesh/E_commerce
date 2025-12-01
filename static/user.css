@@ -1,0 +1,285 @@
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0px;
+    padding: 0px;
+    background:chocolate; /* Pure dark */
+    font-family: "Poppins", sans-serif;
+    color:#fff;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ---------- NAVBAR GLASS ---------- */
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 0;
+}
+
+/* Logo size */
+.logo img {
+    height: 45px;
+}
+
+/* Nav links */
+.navbar-custom .nav-link {
+    color: #fff !important;
+    font-size: 15px;
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #00c3ff !important;
+    transform: translateY(-2px);
+}
+
+/* ---------- SEARCH BAR ---------- */
+form input[type="text"] {
+    background: rgba(255, 255, 255, 0.12);
+    border: none !important;
+    color: #fff;
+}
+
+form input[type="text"]::placeholder {
+    color: #ccc;
+}
+
+/* ---------- FLASH MESSAGES (GLASS) ---------- */
+.alert {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    margin-top: 40px;
+    padding: 30px 0;
+    background: rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+}
+
+footer h3 {
+    font-size: 16px;
+    color: #00c3ff;
+    margin-bottom: 10px;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer ul li {
+    margin-bottom: 6px;
+}
+
+footer ul li a {
+    text-decoration: none;
+    color: #eaeaea;
+    transition: 0.3s;
+}
+
+footer ul li a:hover {
+    color: #00c3ff;
+}
+
+/* Footer layout*/
+.foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* ---------- CARD GLASS STYLE (Optional for product pages) ---------- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: #00c3ff;
+}
+
+/* ---------- BUTTON STYLE ---------- */
+.btn-custom {
+    background: rgba(0, 195, 255, 0.3);
+    color: #fff;
+    border: 1px solid rgba(0, 195, 255, 0.6);
+    border-radius: 30px;
+    padding: 8px 20px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    background: rgba(0, 195, 255, 0.5);
+    transform: scale(1.05);
+}
+
+/* ---------- MOBILE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .foot {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+
+
+.cart-container {
+    width: 95%;
+    margin: auto;
+    margin-top: 10px;
+    padding: 10px;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+/* Cart Table */
+.cart-table {
+    width: 95%;
+    border-collapse: collapse;
+    color: #fff;
+}
+
+.cart-table th {
+    padding: 12px;
+    font-size: 18px;
+    color: #00e1ff;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.cart-table td {
+    padding: 15px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* 🖼 FIX IMAGE SIZE */
+.cart-img {
+    width: 110px;          /* same width */
+    height: 129px;         /* same height */
+    object-fit: cover;    /* crops nicely */
+    border-radius: 12px;
+    border: 2px solid rgba(0,255,255,0.4);
+    box-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+
+
+/* Qty Buttons */
+.qty-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn {
+    padding: 6px 12px;
+    background: yellowgreen;
+    color: black;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 5px;
+    margin: 0 5px;
+    transition: 0.3s;
+}
+
+.qty-btn:hover {
+    background: yellow;
+}
+
+/* Remove Button */
+.remove-btn {
+    padding: 8px 15px;
+    background:blueviolet;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background:chocolate;
+}
+
+/* Total Box */
+.total-box {
+    color: black;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* Continue Shopping */
+.continue-btn {
+    padding: 12px 30px;
+    background:chocolate;
+    color: black;
+    text-decoration: none;
+    border-radius: 17px;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.continue-btn:hover {
+    background: #00ffff;
+}
+
+/* Cart Title */
+.cart-title {
+    text-align: center;
+    color: #00eaff;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+.payment-container {
+    max-width: 600px;
+    margin: 80px auto;
+    background: rgba(255,255,255,0.05); /* glass effect */
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    color: #fff;
+}
+
+.bank-option {
+    background: rgba(255,255,255,0.1);
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.bank-option:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.retry-btn {
+    margin-top: 20px;
+}

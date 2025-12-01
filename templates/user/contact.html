@@ -1,0 +1,55 @@
+{% extends "user/base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4" style="background-color: chocolate; color: white; border-radius: 15px;">
+        <h2 class="text-center mb-4">Contact Us</h2>
+
+        <!-- TABLE -->
+        <table class="table table-bordered" style="color: white; border-color: white;">
+            <tbody>
+                <tr>
+                    <th style="width: 30%; color: yellow;">📞 Phone</th>
+                    <td>+91 952107892</td>
+                </tr>
+                <tr>
+                    <th style="color: yellow;">📧 Email</th>
+                    <td>
+                        <a href="mailto:ddakamarrilokesh@gmail.com" style="color:black; text-decoration: underline;">
+                           ddakamarrilokesh@gmail.com
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="color: yellow;">📍 Address</th>
+                    <td>Vizianagaram, Andhra Pradesh</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr style="border-color: chocolate;">
+
+        <!-- CONTACT FORM -->
+        <h4 class="mb-3">Send a Message</h4>
+
+        <form action="/send-message" method="POST">
+
+            <label>Your Name:</label>
+            <input type="text" name="name" class="form-control mb-3" required>
+
+            <label>Your Email:</label>
+            <input type="email" name="email" class="form-control mb-3" required>
+
+            <label>Your Message:</label>
+            <textarea name="message" rows="4" class="form-control mb-3" required></textarea>
+
+            <button type="submit" class="btn btn-light mt-2">Send Message</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

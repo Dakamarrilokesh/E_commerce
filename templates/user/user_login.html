@@ -1,0 +1,58 @@
+{% extends "user/base.html" %}
+
+{% block title %}user_login{% endblock %}
+
+{% block content %}
+
+<!-- ================= SIMPLE NAVBAR (ONLY FOR LOGIN PAGE) ================= -->
+<nav class="navbar navbar-expand-lg" style="background-color: chocolate;">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold text-light" href="/">SmartCart</a>
+
+        <div class="ms-auto d-flex gap-2">
+
+            <a href="/about" class="btn btn-dark">About</a>
+            <a href="/contact" class="btn btn-warning">Contact</a>
+            <a href="/admin-login" class="btn btn-primary">Admin Login</a>  <!-- ✅ Added Admin Button -->
+
+        </div>
+
+    </div>
+</nav>
+
+<!-- ====================================================================== -->
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px; background-color: chocolate; color: white;">
+
+        <h1 class="text-center mb-4">SmartCart Login</h1>
+
+        <form method="post">
+            <div class="mb-3">
+                <input type="email" name="email" placeholder="Enter Email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" name="password" placeholder="Enter Password" class="form-control" required>
+            </div>
+
+            <!-- Forgot Password -->
+            <div class="text-end mb-3">
+                <a href="/forgot-password" style="color: yellow; text-decoration: underline;">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button class="btn btn-primary w-100 mb-3">Login</button>
+
+            <a href="/user-register" class="btn btn-light w-100" 
+               style="background: black; color: chocolate; font-weight: 600;">
+                Create New Account
+            </a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

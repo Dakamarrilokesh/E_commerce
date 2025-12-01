@@ -1,0 +1,48 @@
+{% extends 'user/base.html' %}
+
+{% block title %}Payment Failed{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+
+    <div class="card shadow-lg p-4 text-center" 
+         style="max-width: 450px; width: 100%; border-radius: 18px; background:chocolate;">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/463/463612.png"
+             width="90" class="mb-3">
+
+        <h2 class="mb-2" style="color:blueviolet; font-weight:700;">
+            Payment Failed
+        </h2>
+
+        <p style="color:darkblue; font-size:16px;">
+            Oops! Your payment did not go through.<br>
+            Please try again or contact support if the issue continues.
+        </p>
+
+        <div class="p-3 mt-3 mb-3 bg-white rounded" style="border-radius:12px;">
+
+            {% if payment_id %}
+                <p><strong>Payment ID:</strong> {{ payment_id }}</p>
+            {% endif %}
+
+            {% if order_id %}
+                <p><strong>Order ID:</strong> {{ order_id }}</p>
+            {% endif %}
+
+            {% if error_msg %}
+                <p style="color:#d9534f;"><strong>Error:</strong> {{ error_msg }}</p>
+            {% endif %}
+
+        </div>
+
+        <a href="/user/products" class="btn btn-primary w-100">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

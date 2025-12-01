@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Product</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+            margin: 0;
+        }
+
+        .update-card {
+            max-width: 500px;
+            width: 90%;
+            padding: 30px 25px;
+            border-radius: 12px;
+            background: #1d1d1d;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .flash-message {
+            text-align: center;
+            color: #00ff00;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        img {
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        a.back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0d6efd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        a.back-link:hover {
+            color: #66b2ff;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="update-card">
+
+    <h2>Update Product</h2>
+
+    <!-- Flash Message Example -->
+    <p class="flash-message">Product updated successfully!</p>
+
+    <form method="POST" action="#" enctype="multipart/form-data">
+
+        <label>Product Name:</label>
+        <input type="text" name="name" value="Example Product" required>
+
+        <label>Description:</label>
+        <textarea name="description" required>Example product description</textarea>
+
+        <label>Category:</label>
+        <input type="text" name="category" value="Category 1" required>
+
+        <label>Price:</label>
+        <input type="number" step="0.01" name="price" value="999.00" required>
+
+        <label>Old Image:</label>
+        <img src="https://via.placeholder.com/120" alt="Old Product Image" width="120"><br>
+
+        <label>Choose New Image (Optional):</label>
+        <input type="file" name="image" accept="image/*">
+
+        <button type="submit">Update Product</button>
+    </form>
+
+    <a href="#" class="back-link">Back to Product List</a>
+
+</div>
+
+</body>
+</html>
